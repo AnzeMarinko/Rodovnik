@@ -214,6 +214,11 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Local genealogy data and environment overrides
+/data/
+.env.*
+!.env.example
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
