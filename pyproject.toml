@@ -1,0 +1,33 @@
+[project]
+name = "matricula-pipeline"
+version = "0.1.0"
+description = "Local-first genealogy extraction and visualization"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.1.3",
+    "google-genai>=3.9.0",
+    "httpx>=0.29.0",
+    "kraken>=7.3",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "rapidfuzz>=3.14.7",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+matricula = "matricula_pipeline.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.basedpyright]
+typeCheckingMode = "strict"
