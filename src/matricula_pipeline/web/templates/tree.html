@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}{{ tree.name }} · Rodovnik{% endblock %}
+{% block content %}
+  
+  
+{% for warning in warnings %}<p class="form-error">{{ warning }}</p>{% endfor %}
+<section class="page-heading tree-heading">
+    <div><p class="eyebrow">DRUŽINSKO DREVO</p><h1>{{ tree.name }}</h1></div>
+    <span class="count-badge">Vnesene osebe: {{ tree.person_count }}</span>
+  </section>
+  <div class="workspace">
+    <section class="people-panel" aria-labelledby="people-title">
+      <h2 id="people-title">Osebe</h2>
+      {% if people %}
+        {% set focused = selected_person or people[0] %}
+        <div class="people-list">
+          {% for person in people %}
+            <a class="person-row{% if person.id == focused.id %} selected{% endif %}" href="{{ url_for('person_detail', tree_id=tree.id, person_id=person.id) }}" {% if person.id == focused.id %}aria-current="page"{% endif %}>
+              <span class="avatar small">{{ person.initials }}</span>
+              <span>{{ person.display_name }}{% if loop.first %}<small>Začetna oseba</small>{% endif %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted">Drevo še nima oseb.</p>
+      {% endif %}
+    </section>
+    <section class="profile-area" aria-label="Izbrana oseba">
+      {% if people %}
+        {% set focused = selected_person or people[0] %}
+        <article class="profile-card">
+          <p class="eyebrow">OSEBNI ZAPIS</p>
+          <span class="avatar large">{{ focused.initials }}</span>
+          <h2>{{ focused.display_name }}</h2>
+          {% if focused.id == people[0].id %}<span class="person-tag">Začetna oseba</span>{% endif %}
+          <p class="profile-edit-link"><a class="text-link" href="{{ url_for('edit_person', tree_id=tree.id, person_id=focused.id) }}">Uredi osebo ↗</a></p>
+          <div class="profile-description">
+            <dl class="extra-values"><dt>Spol</dt><dd>{{ 'Ženski' if focused.sex=='female' else 'Moški' if focused.sex=='male' else 'Dopolni spol' }}</dd><dt>Poklic</dt><dd>{{ focused.occupation or 'Ni vnesen' }}</dd><dt>Kraj bivanja</dt><dd>{{ focused.residence or 'Ni vnesen' }}</dd></dl><h3>Opis</h3>
+            {% if focused.description %}<p>{{ focused.description }}</p>{% else %}<p class="muted">Opis še ni dodan.</p>{% endif %}
+          </div>
+          {% if focused.name_variants %}
+            <div class="profile-description"><h3>Različice imen</h3><ul class="name-variants">{% for name in focused.name_variants %}<li>{{ name }}</li>{% endfor %}</ul></div>
+          {% endif %}
+          {% if focused.extra_fields %}
+            <div class="profile-description"><h3>Dodatni podatki</h3><dl class="extra-values">{% for field in focused.extra_fields %}<dt>{{ field.label }}</dt><dd>{{ field.value }}</dd>{% endfor %}</dl></div>
+          {% endif %}
+        </article>
+        <section class="events-section"><h2>Zakon</h2>{% for marriage in marriages %}<article class="event-card"><h3>Poroka: {{ family_people[marriage.second_id if marriage.first_id==focused.id else marriage.first_id].display_name if (marriage.second_id if marriage.first_id==focused.id else marriage.first_id) in family_people else 'Neznani partner' }}</h3><p>{{ marriage.date.display if marriage.date else 'Datum ni znan' }}</p><p>{{ marriage.place }}</p><p>{{ marriage.description }}</p>{% if marriage.divorced %}<p>Ločitev: {{ marriage.divorce_date.display if marriage.divorce_date else 'Datum ni znan' }}</p>{% endif %}</article>{% else %}<p class="muted">Zakon še ni vnesen.</p>{% endfor %}</section>
+        <section class="events-section"><h2>Viri</h2>{% for source in sources %}<article class="event-card"><h3>{{ source.title }}</h3><p>{{ source_kinds[source.kind] }}</p><p>{{ source.parish }} · {{ source.book }} · {{ source.page }}</p><p>{{ source.note }}</p>{% if source.incomplete %}<p class="form-error">Nepopoln vir</p>{% endif %}</article>{% else %}<p class="muted">Viri še niso vneseni.</p>{% endfor %}</section>
+        <section class="events-section" aria-labelledby="events-title">
+          <div class="section-heading"><h2 id="events-title">Življenjski dogodki</h2><a class="text-link" href="{{ url_for('new_event', tree_id=tree.id, person_id=focused.id) }}">+ Dodaj dogodek</a></div>
+          {% for event in events %}
+            <article class="event-card" id="event-{{ event.id }}">
+              <div class="section-heading"><h3>{{ event.label }}</h3><a class="text-link" href="{{ url_for('edit_event', tree_id=tree.id, person_id=focused.id, event_id=event.id) }}">Uredi</a></div>
+              <p class="event-date">{{ event.date.display if event.date else 'Datum ni znan' }}</p>
+              {% if event.place %}<p class="muted">{{ event.place }}</p>{% endif %}
+              {% if event.description %}<p class="event-description">{{ event.description }}</p>{% endif %}
+              {% if event.extra_fields %}<dl class="extra-values">{% for field in event.extra_fields %}<dt>{{ field.label }}</dt><dd>{{ field.value }}</dd>{% endfor %}</dl>{% endif %}
+            </article>
+          {% else %}<p class="muted">Dogodki še niso vneseni.</p>{% endfor %}
+        </section>
+      {% else %}
+        <div class="empty-profile">
+          <span class="avatar large" aria-hidden="true">+</span>
+          <h2>Začni s prednikom</h2>
+          <p>Dodaj prvo osebo iz družine.<br>Vnesi ime ali priimek in izberi spol.</p>
+        </div>
+      {% endif %}
+    </section>
+    <aside class="panel person-form" id="add-person">
+      <p class="eyebrow">DOPOLNI DREVO</p>
+      <h2>Dodaj osebo</h2>
+      <p class="muted">Vnesi, kar že veš. Manjkajoči podatki lahko počakajo.</p>
+      <form method="post" action="{{ url_for('create_person', tree_id=tree.id) }}">
+        {% include 'person_fields.html' %}
+        <button type="submit">Dodaj osebo <span aria-hidden="true">+</span></button>
+      </form>
+    </aside>
+  </div>
+{% endblock %}

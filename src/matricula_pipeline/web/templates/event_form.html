@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Uredi' if event else 'Dodaj' }} dogodek · Rodovnik{% endblock %}
+{% block content %}
+  <a class="breadcrumb" href="{{ url_for('person_detail', tree_id=tree.id, person_id=person.id) }}">← {{ person.display_name }}</a>
+  <section class="editor-layout">
+    <div class="page-heading"><p class="eyebrow">{{ person.display_name }}</p><h1>{{ 'Uredi' if event else 'Dodaj' }} dogodek</h1><p class="intro">Neznane dele datuma pusti prazne.</p></div>
+    <div class="panel">
+      <form {% if event %}data-autosave="{{ url_for('event_fields',tree_id=tree.id,person_id=person.id,event_id=event.id) }}" data-entity="event"{% endif %} method="post" action="{{ url_for('update_event', tree_id=tree.id, person_id=person.id, event_id=event.id) if event else url_for('create_event', tree_id=tree.id, person_id=person.id) }}">
+        {% if event %}<input type="hidden" name="_snapshot" value="{{ snapshot|tojson|forceescape }}"><script type="application/json" data-snapshot>{{ snapshot|tojson }}</script><p data-save-status role="status">Shranjeno</p>{% endif %}
+        {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+        <label for="event-type">Vrsta dogodka</label>
+        <select id="event-type" name="event_type">
+          {% for value, label in event_types.items() %}<option value="{{ value }}" {% if form.get('event_type') == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <fieldset class="date-editor" data-date-editor>
+          <legend>Datum</legend>
+          <label for="date-qualifier">Vrsta datuma</label>
+          <select id="date-qualifier" name="date_qualifier" data-date-qualifier>
+            {% for value, label in date_qualifiers.items() %}<option value="{{ value }}" {% if form.get('date_qualifier', 'exact') == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+          <div class="date-components">
+            <label for="date-year">Leto<input id="date-year" name="date_year" inputmode="numeric" value="{{ form.get('date_year', '') }}" placeholder="1880"></label>
+            <label for="date-month">Mesec<input id="date-month" name="date_month" inputmode="numeric" value="{{ form.get('date_month', '') }}" placeholder="1–12"></label>
+            <label for="date-day">Dan<input id="date-day" name="date_day" inputmode="numeric" value="{{ form.get('date_day', '') }}" placeholder="1–31"></label>
+          </div>
+          <div data-date-end>
+            <p class="field-hint">Konec razpona</p>
+            <div class="date-components">
+              <label for="date-end-year">Končno leto<input id="date-end-year" name="date_end_year" inputmode="numeric" value="{{ form.get('date_end_year', '') }}"></label>
+              <label for="date-end-month">Končni mesec<input id="date-end-month" name="date_end_month" inputmode="numeric" value="{{ form.get('date_end_month', '') }}"></label>
+              <label for="date-end-day">Končni dan<input id="date-end-day" name="date_end_day" inputmode="numeric" value="{{ form.get('date_end_day', '') }}"></label>
+            </div>
+          </div>
+          <p class="field-hint">Zadostuje samo leto. Mesec potrebuje leto, dan pa tudi mesec.</p>
+        </fieldset>
+        <label for="place">Kraj</label><input id="place" name="place" value="{{ form.get('place', '') }}" placeholder="Na primer: Škofja Loka">
+        <label for="event-description">Opis dogodka</label><textarea id="event-description" name="description" rows="4">{{ form.get('description', '') }}</textarea>
+        <details class="additional-fields" {% if form.getlist('extra_label') or form.getlist('extra_value') %}open{% endif %}>
+          <summary>Dodatni podatki</summary>
+          {% include 'extra_fields.html' %}
+        </details>
+        <div class="form-actions">
+          <a class="text-link" href="{{ url_for('person_detail', tree_id=tree.id, person_id=person.id) }}">Prekliči</a>
+          <button type="submit">{{ 'Shrani' if event else 'Dodaj' }} dogodek <span aria-hidden="true">✓</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Preimenuj drevo · {{ tree.name }}{% endblock %}
+{% block content %}
+<a class="breadcrumb" href="{{ url_for('index') }}">← Moja drevesa</a>
+<section class="panel tree-delete-confirm"><h1>Ime in videz drevesa</h1>
+<form method="post" action="{{ url_for('rename_tree',tree_id=tree.id) }}">
+<label for="tree-name">Ime drevesa</label><input id="tree-name" name="name" value="{{ name }}" required {% if error %}aria-invalid="true" aria-describedby="rename-error"{% endif %}>
+{% if error %}<p class="form-error" id="rename-error" role="alert">{{ error }}</p>{% endif %}
+{% include 'tree_style_fields.html' %}
+<button type="submit">Shrani drevo</button><a class="text-link" href="{{ url_for('index') }}">Prekliči</a>
+</form></section>
+{% endblock %}

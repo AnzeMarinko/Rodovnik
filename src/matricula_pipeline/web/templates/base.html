@@ -1,0 +1,39 @@
+{% from 'tree_emblem.html' import emblem with context %}
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Rodovnik{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='recovery.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='forms.js') }}"></script>
+  <script defer src="{{ url_for('static',filename='media.js') }}"></script>
+  </head>
+  <body {% if tree is defined %}data-tree-id="{{ tree.id }}" data-generation="{{ tree_generation }}"{% endif %}>
+    <header class="site-header">
+      <a class="brand" href="{{ url_for('index') }}">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V12m0 8L7 12m9 4 9-9M16 12l-4-7"/><circle cx="7" cy="10" r="3"/><circle cx="25" cy="5" r="3"/><circle cx="11" cy="4" r="3"/></svg>
+        Rodovnik<span class="brand-dot">.</span>
+      </a>
+      <nav class="main-navigation" aria-label="Glavna navigacija">
+        <a class="collection-link" href="{{ url_for('index') }}" {% if not tree is defined %}aria-current="page"{% endif %}>Moja drevesa</a>
+        {% if tree is defined %}
+        <div class="tree-navigation" role="group" aria-label="{{ tree.name }} — navigacija drevesa">
+          <span class="nav-tree-name" title="{{ tree.name }}">{{ emblem(tree.icon,tree.color) }} {{ tree.name }}:</span>
+          <div class="tree-tab-links">
+            {% for endpoint,label in [('family_graph','Drevo'),('people_table','Osebe'),('family_editor','Viri'),('media_library','Gradiva'),('recovery_page','Kopije')] %}
+            {% set active = request.endpoint==endpoint or (endpoint=='media_library' and request.endpoint in ['media_detail','media_trash','media_empty']) or (endpoint=='family_graph' and request.endpoint not in ['people_table','family_editor','media_library','media_detail','media_trash','media_empty','recovery_page']) %}
+            <a href="{{ url_for(endpoint,tree_id=tree.id) }}" {% if active %}aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </nav>
+      {% if tree is defined %}<button type="button" class="quiet-button undo-button" data-undo disabled>Razveljavi (0/10)</button>{% endif %}
+      <span class="collection-label">Družinske zgodbe, na enem mestu</span>
+    </header>
+    <main id="main">{% block content %}{% endblock %}</main>
+    <footer class="site-footer">Rodovnik <span>Vsako ime ima svojo zgodbo.</span></footer>
+  </body>
+</html>

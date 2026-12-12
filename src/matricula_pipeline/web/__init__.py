@@ -1,0 +1,1 @@
+"""Slovenian web interface."""

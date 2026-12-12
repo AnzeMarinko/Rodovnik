@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Viri · {{ tree.name }}{% endblock %}{% block content %}
+<section class="sources-page-heading"><div><p class="eyebrow">{{ tree.name }}</p><h1>Viri in družinske sledi</h1><p class="muted">Knjige, zapisi in spomini, na katerih temelji tvoje drevo.</p></div><div class="source-heading-actions"><span class="count-badge">Shranjeni viri: {{ sources|length }}</span><a class="text-link" href="#source-compose">+ Dodaj vir</a></div></section>
+{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+<div class="sources-layout"><section aria-label="Shranjeni viri">{% include 'source_list.html' %}</section><aside class="panel source-compose" id="source-compose">{% include 'source_form.html' %}</aside></div>
+{% endblock %}

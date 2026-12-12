@@ -1,0 +1,2859 @@
+{
+  "format_version": 5,
+  "knowledge": {
+    "elements": [
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik",
+        "label": "Rodovnik",
+        "kind": "system"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher",
+        "label": "Researcher",
+        "kind": "actor"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "family-tree",
+        "label": "Family tree",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "person",
+        "label": "Person",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "marriage",
+        "label": "Marriage",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "source",
+        "label": "Genealogical source",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "assertion",
+        "label": "Genealogical assertion",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "media",
+        "label": "Material file",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit",
+        "label": "Manually maintain genealogy",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "resolve-conflict",
+        "label": "Resolve conflicting information",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "import-tree",
+        "label": "Import GEDCOM tree",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "merge-trees",
+        "label": "Selectively merge trees",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "parent-care-link",
+        "label": "Parent or caregiver link",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-change",
+        "label": "Undo a change",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "browser-editing-session",
+        "label": "Browser editing session",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "materials-library",
+        "label": "Materials library",
+        "kind": "read_model"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "delete-person",
+        "label": "Delete a person",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "download-backup",
+        "label": "Download collection backup",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-backup",
+        "label": "Restore collection backup",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "genealogical-event",
+        "label": "Genealogical event",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "materials-trash",
+        "label": "Materials trash",
+        "kind": "business_object"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "add-material",
+        "label": "Add material",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "normalize-material",
+        "label": "Normalize uploaded material",
+        "kind": "process"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "trash-material",
+        "label": "Move material to trash",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "empty-materials-trash",
+        "label": "Empty materials trash",
+        "kind": "command"
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-material",
+        "label": "Restore material from trash",
+        "kind": "command"
+      }
+    ],
+    "properties": [
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-definition",
+        "owner_id": "rodovnik",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A local genealogy application for researching, documenting and viewing family trees."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-definition",
+        "owner_id": "researcher",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "The person who manually maintains genealogical information, assesses sources and resolves conflicting information."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "family-tree-definition",
+        "owner_id": "family-tree",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A separately maintained collection of people and genealogical relationships that can later be compared with another tree."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "person-definition",
+        "owner_id": "person",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A person represented in a family tree whose information may come from manual entries and multiple sources."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "marriage-definition",
+        "owner_id": "marriage",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A represented marital union between people, with its own wedding date, place, description and optional divorce information. A person may have multiple marriages. Parentage does not require evidence of a parental marriage. Wedding and family photographs are intended material associations."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Confirmed user decisions in the T03–T06 conversation on required binary sex, standard occupation/places, initial birth/death and baptism books as birth evidence; local implementation and tests/test_family_workflow.py verify current claims. Intended material and undo scope is retained separately. No deployment or human code acceptance is implied."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "source-definition",
+        "owner_id": "source",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "An identified register entry, family recollection or other item of evidence supporting information about one or more people."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "assertion-definition",
+        "owner_id": "assertion",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A source-associated statement about a person, including a standard genealogical field or additional information such as a recorded property holding or cause of death."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "media-definition",
+        "owner_id": "media",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A locally retained image, PDF document, audio recording or video associated with people, a marriage or source evidence. Durable files use JPEG, PNG, PDF, MP3 or MP4; input conversion does not retain a separate original."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Reconciled with the latest confirmed deletion, trash and normalized-material requirements."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-definition",
+        "owner_id": "manual-edit",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "An explicit researcher action that creates or edits people, genealogical relationships, source information, descriptions or photographs through forms."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "resolve-conflict-definition",
+        "owner_id": "resolve-conflict",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "An explicit researcher choice between conflicting values or a manually reconciled value."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "import-tree-definition",
+        "owner_id": "import-tree",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A future researcher action that loads GEDCOM data into an empty tree, separately from existing trees."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "merge-trees-definition",
+        "owner_id": "merge-trees",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A future researcher action that compares two trees, identifies matching people and selects information and relationships to transfer or consolidate."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Interpretation of the supplied specification and design conversation; terminology has not been separately reviewed."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "initial-local-use",
+        "owner_id": "rodovnik",
+        "name": "Initial audience and access",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "The first version serves one researcher without login, over the local Wi-Fi network. Public website integration and additional users are deferred."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "development-and-runtime",
+        "owner_id": "rodovnik",
+        "name": "Development and runtime environments",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "Development is primarily on macOS; the intended runtime is Linux. The user defers actual Linux startup and workflow verification until immediately before website integration; it is no longer a prerequisite to completing the local manual-first delivery."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decision to develop locally on macOS and defer Linux verification until immediately before website integration."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-first-release",
+        "owner_id": "rodovnik",
+        "name": "First usable scope",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "The first version supports manual family-tree editing, relationships, events, descriptions, source-associated information, normalized material (JPEG, PNG, PDF, MP3 and MP4), recoverable material trash, browser-only undo and per-tree backup. Book acquisition, transcription, LLM processing, GEDCOM import and export are deferred."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "User approved the exact design and stated limits in this conversation; clarified material scope is consistent with the accepted documents."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "friendly-forms",
+        "owner_id": "manual-edit",
+        "name": "User interaction",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Users enter standard fields, arbitrary extra label-value data and longer notes through friendly, aesthetically considered forms; direct JSON editing is not required."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-initial-person",
+        "owner_id": "family-tree",
+        "name": "Manual starting person",
+        "kind": "precondition",
+        "value": {
+          "state": "known",
+          "value": "The researcher manually adds at least one known ancestor as a starting point for a newly created tree, preferably from a generation likely covered by available parish registers. The applicability to a future imported tree remains unresolved."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "source-provenance",
+        "owner_id": "source",
+        "name": "Register provenance",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Complete register evidence retains register type (baptism, marriage or death), parish, exact book title or identifier, page and relative entry-crop path, plus an available source URL. Baptism books are evidence for birth rather than separate baptism events. Manual incomplete sources can be saved and completed later, with missing metadata identified. Oral testimony does not invent book metadata."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user decisions in the T03–T06 conversation on required binary sex, standard occupation/places, initial birth/death and baptism books as birth evidence; local implementation and tests/test_family_workflow.py verify current claims. Intended material and undo scope is retained separately. No deployment or human code acceptance is implied."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "source-multiple-people",
+        "owner_id": "source",
+        "name": "Shared evidence",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "One source can support information about multiple people."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "assertion-json",
+        "owner_id": "assertion",
+        "name": "Complete structured preservation",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Standard fields and arbitrary additional source information are preserved in JSON representations, with source identity and register type where applicable. Information without a standard field remains available as extra data or a note."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "existing-entry-verification",
+        "owner_id": "resolve-conflict",
+        "name": "Existing manual entries",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Existing manually entered dates, names and other information can be checked against sources; additional source information can enrich the same person."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "resolution-options",
+        "owner_id": "resolve-conflict",
+        "name": "Resolution choices",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "The researcher can choose either conflicting value or manually reconcile the alternatives into one value, using a comparison interaction similar to resolving a Git conflict."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "person-media-description",
+        "owner_id": "person",
+        "name": "Photographs and descriptions",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "A person can have photographs and descriptive text; a family photograph can be associated with multiple people."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "marriage-media-description",
+        "owner_id": "marriage",
+        "name": "Photographs and descriptions",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "A marriage can have descriptive text and wedding or family photographs."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "media-local-retention",
+        "owner_id": "media",
+        "name": "Local persistence",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Current normalized material, descriptions and associations remain available after restart. No separate unconverted original is retained in the tree, trash or backups."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Reconciled with the latest confirmed deletion, trash and normalized-material requirements."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "import-empty-tree",
+        "owner_id": "import-tree",
+        "name": "Import isolation",
+        "kind": "precondition",
+        "value": {
+          "state": "known",
+          "value": "GEDCOM import always targets an empty tree rather than changing an existing populated tree; import is deferred beyond the first version."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "merge-two-tree-view",
+        "owner_id": "merge-trees",
+        "name": "Side-by-side comparison",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "The researcher can view two trees at the same time and drag a person into the other tree to consolidate matching people."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "merge-explicit-selection",
+        "owner_id": "merge-trees",
+        "name": "Transfer selection",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "The researcher explicitly selects additional people and relationships to transfer when they have not already been matched in the destination tree."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "merge-conflict-resolution",
+        "owner_id": "merge-trees",
+        "name": "Conflicting values",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Conflicts during consolidation are resolved by selecting either value or manually reconciling one value. GEDCOM comparison and merging are deferred beyond the first version."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user requirement or confirmed design answer in the Rodovnik conversation."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "parent-care-link-definition",
+        "owner_id": "parent-care-link",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A recorded parent, adoptive parent, foster parent or guardian relationship between people. Parentage is independent of evidence of a parental marriage."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-change-definition",
+        "owner_id": "undo-change",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A researcher action that reverses a previously completed editing operation within the retained undo history."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "multiple-marriages",
+        "owner_id": "person",
+        "name": "Multiple marriages",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "The same person can have multiple marriages. A divorce, when applicable, is recorded on the particular marriage."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "optional-parents-and-caregivers",
+        "owner_id": "parent-care-link",
+        "name": "Optional and typed family links",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "A person can have no entered parents and can have separately recorded adoptive parents, foster parents or guardians."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "parentage-without-marriage",
+        "owner_id": "parent-care-link",
+        "name": "Parentage independent of marriage",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Recording a child-parent relationship does not require the parents to have a recorded marriage. Missing marriage data and no marriage both permit recording the child; absence of a marriage record alone does not establish a marriage."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "partial-dates",
+        "owner_id": "assertion",
+        "name": "Uncertain dates",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "Date entry supports a full date, month and year, year only, approximate year, before or after a date, and a date range without inventing exact components."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "name-variants",
+        "owner_id": "person",
+        "name": "Display name and variants",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "A person has a selected display name and additional name variants associated with sources."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-ten-steps",
+        "owner_id": "undo-change",
+        "name": "History limit",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Keep at most ten editing/deletion undo steps in page memory for the selected tree. Person creation does not occupy a slot. Show a compact list selectable in any order, with person/event/field labels and direct Undo. Successful reversal removes only that entry. No merge or conflict resolution; occupied relationships block restoration with manual-removal guidance. Navigation, reload and closing forget history."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user revision to compact direct undo and warning-only missing-file backups, verified locally."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "browser-editing-session-definition",
+        "owner_id": "browser-editing-session",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "The lifetime of the currently open application page in a browser, within which recent undo steps are available independently of other devices."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Explicit user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "materials-library-definition",
+        "owner_id": "materials-library",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A view of locally stored images, PDF documents, audio and video in one tree, including unlinked or incomplete items and a separate recoverable trash view."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "User approved the exact design and stated limits in this conversation; clarified material scope is consistent with the accepted documents."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "delete-person-definition",
+        "owner_id": "delete-person",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A researcher action that removes a person and their associations, after showing the consequences, while retaining relatives and material shared with other people."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Explicit user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "download-backup-definition",
+        "owner_id": "download-backup",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A researcher action that downloads one archive of the selected tree and its current data, photographs and source material."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Updated to the latest explicit user decisions in the Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-backup-definition",
+        "owner_id": "restore-backup",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A researcher action that replaces only the selected open tree from its backup after explicit confirmation, preserving other trees."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Updated to the latest explicit user decisions in the Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "no-permanent-edit-history",
+        "owner_id": "resolve-conflict",
+        "name": "No permanent superseded-value history",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Superseded values and resolution history need not be retained permanently. Once an edit leaves the last ten undo steps, the chosen current value is sufficient. Current records and their current source references remain stored; this rule does not require deleting source or photograph files."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-page-lifetime",
+        "owner_id": "browser-editing-session",
+        "name": "Undo lifetime and isolation",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Undo history is private to the current open browser page. Closing or refreshing the page forgets the history, and tabs and other devices have independent histories. Nothing is persisted as permanent server edit history."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Updated to the latest explicit user decisions in the Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-action-granularity",
+        "owner_id": "undo-change",
+        "name": "One step",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Each field, photo, relationship edit or person/event deletion is one undo step. Person creation is excluded from undo and does not occupy a history slot. A deleted person is restored with their associated data, events and links as one step."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user revision: compact direct undo excludes person creation and blocks occupied relationships; missing material files warn while exporting available content."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-confirm-preview",
+        "owner_id": "undo-change",
+        "name": "Confirmation",
+        "kind": "precondition",
+        "value": {
+          "state": "known",
+          "value": "The compact history shows the selected change before the researcher clicks Undo. Editing shows the recorded new-to-old value transition; deleted people show only populated prior data and related events/links, without a missing-state comparison. Clicking Undo explicitly requests direct restoration; there is no second conflict/merge dialog."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user revision to compact direct undo and warning-only missing-file backups, verified locally."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-detect-conflict",
+        "owner_id": "undo-change",
+        "name": "Concurrent conflicts",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Undo directly restores the recorded previous value within the selected step scope, without merging or conflict resolution. A deleted person is shown as a compact card of populated prior data, without absent values or before/after comparison. Occupied relationship slots block restoration and require manual removal of that relationship first; missing dependencies are not recreated."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user revision: compact direct undo excludes person creation and blocks occupied relationships; missing material files warn while exporting available content."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "delete-person-effects",
+        "owner_id": "delete-person",
+        "name": "Deletion effects",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "Show all deletion effects before confirmation. Delete the selected person, their personal events and their links, preserving relatives. Keep marriages with a remaining partner; remove a marriage with no partners together with its marriage events. Keep associated material in the library, potentially unlinked. The entire person deletion is one undo step."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Reconciled with the latest confirmed deletion, trash and normalized-material requirements."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "materials-missing-filters",
+        "owner_id": "materials-library",
+        "name": "Visible incomplete and unlinked material",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Clearly identify unlinked material and material with missing information, and allow the researcher to filter both categories in the materials tab."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "backup-complete-collection",
+        "owner_id": "download-backup",
+        "name": "Backup contents",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "A tree ZIP includes people, events, relationships, sources and accessible active final materials with profile crops. Trash binaries, metadata and dependent selections/links are excluded. Missing active binaries warn rather than abort, retaining metadata and dependent links in the unavailable report section without activating them on restore. This applies to normal and outgoing-version backups."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decision: 24 tree icons, eight colors and backups excluding trash. Locally implemented with migration and scoped tests."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-confirm-replace",
+        "owner_id": "restore-backup",
+        "name": "Confirmed replacement",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Restoring a backup replaces only the currently open selected tree after a preview and confirmation. Offer a backup of that tree's current state first. Reset undo for that restored tree in its open views, leaving other trees and their histories unchanged. Restoration cannot itself be undone; restoring a prior backup is the recovery route. It does not merge trees. Before the final preview, present all differences grouped by people, events and other owned records: green additions, red removals and yellow changes with separate current/incoming value frames and an arrow. Show the first ten entries and a count/expand control for the rest. On application, export the exact overwritten state with an obvious old-overwritten-version label and local date/time; an export failure prevents replacement. Trigger its download and retain an explicit download link after success. Normal downloaded backups use kopija-rodovnika_<sanitized-tree-name>_<YYYY-MM-DD_HH-MM>.zip; the outgoing pre-replacement copy adds _povozena-verzija immediately before .zip. Both use Europe/Ljubljana time, without seconds. Present differences as compact labeled rows with paired value frames and an arrow. Exclude trash and its dependent references from both sides of the comparison; omitted trash is not reported as removal."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user refinement of old-copy filenames and compact restore comparison, excluding trash from removal notices."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "genealogical-event-definition",
+        "owner_id": "genealogical-event",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A recorded birth or death associated with a person, or the wedding associated with a particular marriage. A baptism book is a source for birth. Divorce is recorded on the particular marriage. Events can carry dates, standard place, description, arbitrary extra information, sources and material."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Confirmed user decisions in the T03–T06 conversation on required binary sex, standard occupation/places, initial birth/death and baptism books as birth evidence; local implementation and tests/test_family_workflow.py verify current claims. Intended material and undo scope is retained separately. No deployment or human code acceptance is implied."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "tree-data-isolation",
+        "owner_id": "family-tree",
+        "name": "Isolated tree ownership",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "People, family links, genealogical events, sources and all retained material belong to one tree. Material can be linked to multiple people within that tree; transfer between trees is deferred to explicit merging."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "User approved the exact design and stated limits in this conversation; clarified material scope is consistent with the accepted documents."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "event-types-and-details",
+        "owner_id": "genealogical-event",
+        "name": "Distinct event records",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "Personal events are birth and death; a marriage has its own wedding date, standard place and description. Divorce is data of that particular marriage, not a separate personal event. Baptism registers support birth evidence and do not create baptism events. Event dates retain their known precision and qualification."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user decisions in the T03–T06 conversation on required binary sex, standard occupation/places, initial birth/death and baptism books as birth evidence; local implementation and tests/test_family_workflow.py verify current claims. Intended material and undo scope is retained separately. No deployment or human code acceptance is implied."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "inline-material-upload",
+        "owner_id": "manual-edit",
+        "name": "Upload in context",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Photographs and source material can be added while editing a person or marriage; the relevant association is set automatically rather than requiring a separate materials-first workflow."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "material-metadata",
+        "owner_id": "media",
+        "name": "Optional descriptive metadata",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "A material item can have a title, description, optional date or period, source attribution and links to people or a marriage. Adding the file alone is allowed; missing metadata can be completed later."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "User approved the exact design and stated limits in this conversation; clarified material scope is consistent with the accepted documents."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "material-register-fields",
+        "owner_id": "source",
+        "name": "Register entry form",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "For register evidence the form additionally offers register type, parish, book title or identifier, page and source URL. Direct JSON editing is not required."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "mobile-manual-work",
+        "owner_id": "researcher",
+        "name": "Mobile use",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "On a phone the researcher mostly browses, but can manually add births, marriages, deaths, photographs and other information. Register-research workflows are intended for a larger screen, not mobile operation."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "navigation-layout",
+        "owner_id": "rodovnik",
+        "name": "Initial navigation",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "The main view is a pannable and zoomable tree with generation selection and contextual person, event, marriage, source and material entry beside it on desktop and below it on phones. People tables show sortable dates and family links; color/avatar or a selected profile crop represent people. Shared header navigation groups Tree, People, Sources and Materials under the selected tree name. Trees have one of 24 fixed colorable vector emblems and one of eight palette colors, selected during creation or through the tree edit pencil. Show the emblem beside the tree name on collection cards and in the selected-tree header. Existing trees default to a green tree emblem."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decision: 24 tree icons, eight colors and backups excluding trash. Locally implemented with migration and scoped tests."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "autosave-one-field",
+        "owner_id": "manual-edit",
+        "name": "Autosave existing fields",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "Leaving a changed field on an existing record saves one undoable step and shows saving, saved or error state. A failed save must not be presented as saved."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "new-record-one-step",
+        "owner_id": "manual-edit",
+        "name": "Create person or event",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "A new person or event is composed in a form and added with explicit confirmation as one undoable step. A new person may include initial birth and death records in the same atomic creation and future undo step."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user decisions in the T03–T06 conversation on required binary sex, standard occupation/places, initial birth/death and baptism books as birth evidence; local implementation and tests/test_family_workflow.py verify current claims. Intended material and undo scope is retained separately. No deployment or human code acceptance is implied."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "edit-concurrency-conflicts",
+        "owner_id": "manual-edit",
+        "name": "Concurrent value edits",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "If the same field changes from another device before saving, show a comparison and require resolution rather than silently overwrite the stored value."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "structural-validation",
+        "owner_id": "manual-edit",
+        "name": "Structural rejection",
+        "kind": "precondition",
+        "value": {
+          "state": "known",
+          "value": "Reject invalid calendar dates, a person as their own parent, and cycles in ancestry links. A child-parent link does not require the parents to have a recorded marriage."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "historical-inconsistency-warnings",
+        "owner_id": "manual-edit",
+        "name": "Historical warnings",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Historical inconsistencies, such as a parent recorded as born after their child, produce a visible warning but do not prevent saving for later examination."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-no-redo",
+        "owner_id": "undo-change",
+        "name": "Undo only",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "The first version has undo but no redo."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user answer in the active Rodovnik design interview."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "materials-trash-definition",
+        "owner_id": "materials-trash",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A recoverable collection of explicitly removed normalized material in one tree; emptying it permanently removes its contents."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "add-material-definition",
+        "owner_id": "add-material",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A researcher action that uploads a file in a person, marriage or materials context and requests a usable retained representation."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "normalize-material-definition",
+        "owner_id": "normalize-material",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "Local preparation of an uploaded file into an allowed durable image, document, audio or video format before publishing it as usable material."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "trash-material-definition",
+        "owner_id": "trash-material",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A researcher action that removes material from active use into the tree's recoverable trash."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "empty-materials-trash-definition",
+        "owner_id": "empty-materials-trash",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "An explicitly confirmed researcher action that permanently deletes the selected tree's trashed material without undo."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "retained-material-formats",
+        "owner_id": "media",
+        "name": "Allowed durable formats",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Retain material only as JPEG, PNG, PDF, MP3 or MP4. Accept HEIC/HEIF image inputs and MOV video inputs and convert them to the retained formats as needed; retain no separate source original."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "media-normalization-proposal",
+        "owner_id": "normalize-material",
+        "name": "Conversion choices",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Normalize ordinary HEIC/HEIF photographs to JPEG, using PNG when transparency must be retained. Normalize MOV video or incompatible MP4 to MP4 with H.264 video and AAC audio when audio exists, and accepted audio-only input to MP3. Valid JPEG, PNG, PDF and MP3 need no redundant re-encoding. Probe content instead of trusting a filename. Preserve useful orientation and capture metadata where supported; exact quality and advanced multi-frame/HDR behavior need sample-based verification."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "User approved the exact design and stated limits in this conversation; clarified material scope is consistent with the accepted documents."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "normalization-original-lifetime",
+        "owner_id": "normalize-material",
+        "name": "Temporary source data",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Unconverted input may exist only in temporary conversion workspace while needed for the upload operation. It is not retained as user material, included in backups or placed in trash. Remove temporary input and failed outputs on completion, failure or cancellation, and clean abandoned workspace after interruption."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "normalization-failure",
+        "owner_id": "normalize-material",
+        "name": "Failed conversion",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "A failed or unsupported conversion is visibly reported and does not replace existing usable material or publish an incomplete result as a saved file."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "unlink-versus-trash",
+        "owner_id": "trash-material",
+        "name": "Unlink and remove distinction",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Removing a photograph or material association from a person or marriage only unlinks it; moving a file to trash is a separate explicit operation in Materials."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "trash-recovery",
+        "owner_id": "materials-trash",
+        "name": "Recoverable removed files",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "The researcher can restore material from trash or explicitly empty the trash. Trash belongs to one tree and contains normalized files, never separate source originals."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "empty-trash-finality",
+        "owner_id": "empty-materials-trash",
+        "name": "Permanent removal",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "After explicit confirmation, permanently remove the selected tree's trashed files. Emptying trash cannot be undone and does not affect other trees."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decisions in the Rodovnik design interview; provisional details are implementation proposals awaiting design approval."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "backup-includes-trash-proposal",
+        "owner_id": "download-backup",
+        "name": "Recoverable trash in backup",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "New backups exclude the selected tree trash entirely, including binaries, metadata, material links, profile selections and source crop paths pointing to trash. The same exclusion applies to the automatic overwritten-version export before restore. Existing older archives containing trash remain readable."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decision: 24 tree icons, eight colors and backups excluding trash. Locally implemented with migration and scoped tests."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-material-definition",
+        "owner_id": "restore-material",
+        "name": "Meaning",
+        "kind": "definition",
+        "value": {
+          "state": "known",
+          "value": "A researcher action that returns a retained normalized material file from the selected tree's trash to its materials library."
+        },
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "Terminology proposal for the explicitly confirmed trash recovery capability."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "manual-tree-entry-current",
+        "owner_id": "rodovnik",
+        "name": "Manual entry available",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "The local Slovenian web interface supports separate trees, manual profiles, birth/death events, multiple marriages with divorce data, parent/care links, sources and citations, conditional field saves, a graph and searchable sortable people table without login. Tree-owned image/PDF/audio/video material can be uploaded, viewed, associated and managed in a recoverable trash; profile square crops drive zoom-dependent tree photographs. Confirmed person/event deletion, browser-only undo limited to ten steps and per-tree ZIP backup/restore are locally available. Restore preserves the selected tree identity, invalidates its old writes and jobs, and leaves other trees unchanged. GEDCOM and register automation remain deferred. Linux execution is not yet verified."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Accepted manual-first design and T11–T15 implementation request; local application acceptance tests and desktop/mobile Chromium checks verify current macOS behavior. Linux execution and human code acceptance remain separate."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "manual-person-data-current",
+        "owner_id": "person",
+        "name": "Current manual fields",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "New and edited people require a known male or female sex, at least a given name or surname, and offer standard occupation and residence fields. Optional display name, ordered name variants, description and extra label-value data remain available; duplicate extra labels preserve separate values. Birth and death with partial dates and standard places can be included atomically when creating a person. Legacy records without sex are retained without guessing and ask for sex during profile editing."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user decisions in the T03–T06 conversation on required binary sex, standard occupation/places, initial birth/death and baptism books as birth evidence; local implementation and tests/test_family_workflow.py verify current claims. Intended material and undo scope is retained separately. No deployment or human code acceptance is implied."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "tree-person-identity-current",
+        "owner_id": "person",
+        "name": "Implemented person identity",
+        "kind": "identity",
+        "value": {
+          "state": "known",
+          "value": "A stored person is identified by its tree identity and a local integer person identity. Equal local person identities can coexist in different trees."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Observed in src/matricula_pipeline/web/app.py, db.py and models.py; acceptance evidence in tests/test_manual_trees.py covers real SQLite persistence and HTTP entry points. This is local verification, not deployment or human acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "tree-person-isolation-current",
+        "owner_id": "family-tree",
+        "name": "Implemented person isolation",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Implemented person reads, creations and edits use the tree identity from the selected route. Equal person IDs in separate trees remain independent; additional submitted tree fields cannot redirect a write."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Locally verified T02 behavior in the person/event HTTP flows and SQLite persistence. tests/test_person_details.py and the preserved T01 suite cover restart, compatibility and isolation. This is not deployment or human acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "manual-tree-persistence-current",
+        "owner_id": "family-tree",
+        "name": "Current entry persistence",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "Successfully saved trees and personal profile data, including chosen display names, variants, descriptions and extra fields, remain available on restart with the same database directory. Existing T01 records survive additive schema initialization, and concurrent person creations retain distinct people."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Locally verified T02 behavior in the person/event HTTP flows and SQLite persistence. tests/test_person_details.py and the preserved T01 suite cover restart, compatibility and isolation. This is not deployment or human acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "personal-events-current",
+        "owner_id": "genealogical-event",
+        "name": "Current personal events",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "The person profile supports birth and death records with a partial or qualified date, standard place, description and ordered extra label-value data. Birth and death can be entered together with a new person in one transaction. Baptism is a source-book kind, not a personal event. Reads and conditional updates require the tree, person and event identity."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed user decisions in the T03–T06 conversation on required binary sex, standard occupation/places, initial birth/death and baptism books as birth evidence; local implementation and tests/test_family_workflow.py verify current claims. Intended material and undo scope is retained separately. No deployment or human code acceptance is implied."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "event-date-precision-current",
+        "owner_id": "genealogical-event",
+        "name": "Preserved manual date precision",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Stored event dates retain year, optional month and optional day, with exact, approximate, before, after or range qualification. Unknown whole dates remain unknown; range endpoints retain their individual precision. Validation rejects invalid calendar components or definitely reversed ranges without inventing and persisting missing components."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Observed in dates.py, models.py, db.py and web/forms.py/app.py; verified through tests/test_person_details.py using real HTTP entry points and SQLite, including failed writes and browser form checks. Local verification does not imply deployment or human acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "manual-whole-record-save-current",
+        "owner_id": "manual-edit",
+        "name": "Whole manual record confirmation",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "New people and events are explicitly confirmed as whole records. Initial birth and death are committed with the new person or rolled back together. Existing person, event, marriage and source fields autosave with an atomic expected/current/proposed comparison; unrelated field changes do not conflict. Conflict resolution is checked again on write and failed writes are not reported as saved. A successful field response carries before/after data without a durable edit history. Successful create/edit changes feed page-local confirmed undo; whole person creation with initial events remains one step."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Accepted T11–T15 implementation with local acceptance/browser evidence; reconciled obsolete future-scope wording without changing intended rules."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "person-standard-fields",
+        "owner_id": "person",
+        "name": "Standard person fields",
+        "kind": "attribute",
+        "value": {
+          "state": "known",
+          "value": "A person has a known binary sex (male or female), standard occupation and residence fields. Birth, death and marriage each have a standard place. These are not relegated to extra metadata; each can carry source citations."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed T03–T06 user scope; verified locally by tests/test_family_workflow.py and desktop/mobile browser workflows. This records local evidence, not publication, deployment or human code acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "family-links-current",
+        "owner_id": "parent-care-link",
+        "name": "Manual family links",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Stored biological and adoptive links reject self-parentage and ancestry cycles. Foster and guardian links remain distinct caregiving links and do not become ancestry. Parentage does not require a parental marriage. Definitely inconsistent parent/child birth chronology is saved with a visible warning."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed T03–T06 user scope; verified locally by tests/test_family_workflow.py and desktop/mobile browser workflows. This records local evidence, not publication, deployment or human code acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "marriages-current",
+        "owner_id": "marriage",
+        "name": "Manual multiple marriages",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "People can have multiple stored marriages; each has its own partial or qualified wedding date, standard place, description and optional divorce status/date. Editing one marriage preserves the others."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed T03–T06 user scope; verified locally by tests/test_family_workflow.py and desktop/mobile browser workflows. This records local evidence, not publication, deployment or human code acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "sources-and-citations-current",
+        "owner_id": "source",
+        "name": "Manual source citations",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Manual sources retain register kind, parish, book, page, URL, relative crop path and note, allowing incomplete and non-register evidence. A source supports several people, events, marriages or fields after restart. Sources can be added from a selected person or managed in their sources-only tab. Local normalized material can be attached directly to a source, with image/PDF viewing and audio/video playback there. The Sources tab keeps sources; the separate Materials tab manages files. Baptism sources default to supporting birth."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Confirmed T07–T10 design and explicit source-playback/profile-crop request. Local acceptance tests and browser workflows verify current implementation; intended scope and human code acceptance remain separate."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "field-autosave-current",
+        "owner_id": "manual-edit",
+        "name": "Conditional field autosave",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Leaving an edited field saves through an atomic comparison with its expected value. A stale field returns expected/current/proposed values for choosing current, proposed or manual reconciliation in normal form controls. A resolved proposal is compared again. Unrelated fields do not cause false conflicts. Save errors remain visible; success returns before/after data without permanent history. Ctrl/Cmd+S explicitly saves the active form and waits for completion; a green Saved flash confirms only successful persistence, never validation failure or an unresolved conflict. Structural equality prevents unchanged dates from becoming spurious writes."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user manual-save shortcut request, verified with real successful and invalid-date browser saves. Existing conditional field-save contract is preserved."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "family-navigation-current",
+        "owner_id": "family-tree",
+        "name": "Graph and people navigation",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "The tree workspace supports wheel/button zoom, pointer panning, keyboard movement, fit-to-view and generation selection. Person, event and marriage forms stay beside the desktop graph and below it on phones. People tables include birth/death dates and places, parent/caregiver links and marriage links. Sex is indicated by color and avatar in display views and chosen explicitly in editing controls. The Sources tab contains sources only. A 250-person rendering limit remains; arbitrary-size performance is not promised."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "User-requested contextual workspace refinement; verified through tests/test_tree_workspace.py and local browser workflows. This is local implementation evidence, not publication or human code review acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "contextual-relatives-current",
+        "owner_id": "manual-edit",
+        "name": "Contextual relative creation",
+        "kind": "postcondition",
+        "value": {
+          "state": "known",
+          "value": "From the selected person, a researcher creates or connects a parent/caregiver, child or spouse. Child entry prioritizes spouses of the opposite sex as other-parent candidates, followed by other opposite-sex people, and permits an unknown other parent. Spouse entry includes marriage data and always identifies both people. Creating a person, initial birth/death and their selected family connections commits in one transaction; failed linking leaves no partial new person. Existing-person connections retain ancestry cycle validation. Entry uses explicit Add child, Add parents and sex-dependent Add husband/wife controls. Child surname defaults to the father surname and a new father surname defaults to the selected child surname. A unique opposite-sex spouse is suggested only when the child birth interval lies within the known marriage interval, from wedding through the earliest known death of either spouse or a known earlier divorce. Partial dates retain their uncertainty; ambiguous, overlapping or unsupported qualified dates require manual selection. Manual surname and other-parent choices are not overwritten by later suggestions."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "User-confirmed defaults and visibility refinement, verified in tests/test_relative_defaults.py and local browser workflows; current local evidence, without publication or human code-review acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "conditional-date-controls-current",
+        "owner_id": "manual-edit",
+        "name": "Conditional date controls",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Non-range date entry shows one year/month/day group. Only the range qualifier reveals an ending group. Hidden end controls remain disabled after relative-form mode changes. Divorce date controls are hidden and disabled while divorce is No; hiding does not erase already stored dates. The UI preserves manually entered surname and parent selections."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user request, browser checks of exact/range changes and relative actions, and divorce visibility. No deployment claim."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "normalized-material-current",
+        "owner_id": "media",
+        "name": "Normalized local material",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Supported input is validated by content. JPEG/PNG/PDF and compatible MP3/MP4 remain single durable files without redundant encoding. Ordinary single-frame 8-bit HEIC becomes quality-92 JPEG or PNG for transparency; orientation and supported descriptive capture metadata are retained without creating genealogical facts. MOV/incompatible MP4 video becomes H.264 YUV420p CRF20/AAC192; audio-only accepted media becomes MP3. Unsupported multi-image/HDR HEIF, HDR video and special/multiple streams are rejected visibly. Local generated encoded fixtures verify these limits, not all camera inputs."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Locally verified T07–T10 implementation with real HTTP/SQLite/file normalization tests, encoded synthetic media fixtures and desktop/mobile browser playback/cropping. This is not deployment or human code-review acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "media-processing-current",
+        "owner_id": "normalize-material",
+        "name": "Local verified publication",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "Uploads enter locked temporary work space and one of two local workers, with at most four admitted queued/processing jobs. Status distinguishes upload, queued, processing, ready, error and cancellation. Publication rechecks tree generation and target existence atomically; missing targets leave valid unlinked material and stale tree generation cannot publish. Replacement compares the current material version, preserves old material on failure and invalidates old crop selections only after success. Original input is removed before successful publication; failure/cancellation cleanup and abandoned-work recovery remove temporary inputs. Selected-tree restoration changes the generation and cancels pending jobs; old requests and completions cannot publish into the restored tree."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Accepted T11–T15 implementation with local acceptance/browser evidence; reconciled obsolete future-scope wording without changing intended rules."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "materials-library-current",
+        "owner_id": "materials-library",
+        "name": "Current collection and trash",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "A tree-scoped material collection offers type/search filters and independent unlinked/incomplete filters. Metadata and associations can be edited with a version comparison. Removing an association preserves the normalized file. Trash uses a confirmation preview and hides the file from active associations and profile display. Restoration makes extant links usable without recreating missing targets. Confirmed permanent emptying affects only the selected tree; committed purge intent resumes after interruption and removes derivatives. Trash/restore return before/after state for future undo; undo is not yet implemented."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Locally verified T07–T10 implementation with real HTTP/SQLite/file normalization tests, encoded synthetic media fixtures and desktop/mobile browser playback/cropping. This is not deployment or human code-review acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "profile-photo-current",
+        "owner_id": "person",
+        "name": "Coordinate-only profile photograph",
+        "kind": "invariant",
+        "value": {
+          "state": "known",
+          "value": "A person has at most one current profile-photo selection from active image material linked to that person in the same tree. A square crop stores integer x1,x2,y1,y2 in the oriented normalized source image; x2/y2 are exclusive edges. The full image is unchanged. Current selection is compared on save. Unlink/trash makes the selection inactive while preserving it; restoring/relinking reactivates it only if still current, so an older photo cannot overwrite a newer selection."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Locally verified T07–T10 implementation with real HTTP/SQLite/file normalization tests, encoded synthetic media fixtures and desktop/mobile browser playback/cropping. This is not deployment or human code-review acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "profile-zoom-current",
+        "owner_id": "family-tree",
+        "name": "Zoom-dependent profile rendering",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Tree rendering uses initials in sex-colored frames below scale 0.35, names and birth/death years without avatars/photos from 0.35 to below 0.7, a 160px crop thumbnail at 0.7 to below 1.8, and a full-resolution crop at 1.8 and higher. Marriage connections have a distinct color, with a full date above the line at near zoom, the year at text zoom, and no label at initials zoom. Images/videos have slightly rounded corners. Full-resolution crops still use retained normalized images, never discarded HEIC input."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user refinement; local graph/browser checks verify the three detail levels, marriage labels and rounded media. Normalized source images and stored crop coordinates are unchanged."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "tree-display-modes-current",
+        "owner_id": "family-tree",
+        "name": "Tree viewing and editing modes",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "The graph defaults to view mode (eye), rendering only the selected person or marriage data and linked media without mutation forms or add controls. A marriage is selected from its connection/date or a linked marriage entry. Edit mode (pencil) exposes contextual forms and add controls. Mode switching preserves selection and depth; graph navigation preserves the selected mode. This is a presentation mode, not a change to the agreed local single-researcher access model. View mode omits absent dates, places and empty sections instead of displaying unknown-value placeholders. Mouse hover on a fine-pointer desktop shows known personal data and events without changing selection; touch/coarse-pointer devices do not open that preview, and dragging hides it."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user request for compact known-only view and mouse-only person hover; verified with Flask view tests and desktop/touch Chromium checks."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "person-deletion-current",
+        "owner_id": "delete-person",
+        "name": "Confirmed deletion with retained relatives",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Person deletion previews affected personal events, links, marriages and material associations and compares that scope again at confirmation. It removes the selected person and dependent records atomically, retaining relatives, material and unions with a remaining partner. The whole deletion returns one browser undo change; missing dependencies require conflict resolution."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Accepted design implemented and locally verified through Flask/SQLite acceptance paths and Chromium. This records local current behavior, not deployment or human acceptance."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "page-undo-current",
+        "owner_id": "undo-change",
+        "name": "Confirmed page-local undo",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "The open browser page retains at most ten successful editing/deletion receipts for its selected tree. Person creation is not added. Ctrl/Cmd+Z and Undo open a compact selectable history, with person/event/field labels and the new-to-old value transition for edits. Deleted people show only populated prior data. Undo applies the recorded inverse directly, removes that entry, and preserves unrelated fields. There is no merge editor or conflict resolution; occupied relationships block restoration with manual-removal guidance. Page navigation/reload/close forgets history, with no redo or permanent edit log. Ctrl/Cmd+S saves the active form and flashes green only after success."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user revision: compact direct undo excludes person creation and blocks occupied relationships; missing material files warn while exporting available content."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "tree-backup-current",
+        "owner_id": "download-backup",
+        "name": "Portable tree backup",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "Exports the selected tree as a validated versioned ZIP with genealogical tables, accessible active normalized files, hashes and active profile selections; includes tree icon/color metadata. Trash and its dependent references are filtered out before checking missing files. Missing active files warn with metadata preserved in unavailable and a report. Outgoing-version exports use the same policy. Restore preserves the target tree identity, name and appearance."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user decision: 24 tree icons, eight colors and backups excluding trash. Locally implemented with migration and scoped tests."
+        }
+      },
+      {
+        "business_intent": "current",
+        "id": "tree-restore-current",
+        "owner_id": "restore-backup",
+        "name": "Staged selected-tree restoration",
+        "kind": "responsibility",
+        "value": {
+          "state": "known",
+          "value": "A validated ZIP is previewed for the current target tree with a download of its current backup before explicit replacement. Staged normalized files precede transactional reference replacement; failed validation or stale preview leaves current data intact. The target retains its identity and current unique name. Its generation changes, old writes and conversion completion are rejected, and its page undo expires; other trees remain unchanged. Restore is recovered through another backup, not undo. The comparison normalizes internal file paths by content and groups person fields, avoiding storage-path-only differences. It presents added/removed/changed records and details before final confirmation, initially ten entries with expansion. Under the same writer transaction and expected-state check, the exact replaced version is exported first; failure aborts replacement. The exported ZIP and manifest identify it as STARA POVOŽENA RAZLIČICA with Europe/Ljubljana date/time. The browser initiates download and keeps a retry link; this explicit export is temporary server staging, not permanent field-edit history. Normal downloaded backups use kopija-rodovnika_<sanitized-tree-name>_<YYYY-MM-DD_HH-MM>.zip; the outgoing pre-replacement copy adds _povozena-verzija immediately before .zip. Both use Europe/Ljubljana time, without seconds. Present differences as compact labeled rows with paired value frames and an arrow. Exclude trash and its dependent references from both sides of the comparison; omitted trash is not reported as removal."
+        },
+        "assessment": {
+          "standing": "established",
+          "rationale": "Explicit user refinement of old-copy filenames and compact restore comparison, excluding trash from removal notices."
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-manual-edit",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "manual-edit",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-resolve-conflict",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "resolve-conflict",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "researcher-initiates-import-tree",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "import-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "researcher-initiates-merge-trees",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "merge-trees",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-acts-on-person",
+        "kind": "acts_on",
+        "source_id": "manual-edit",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-acts-on-family-tree",
+        "kind": "acts_on",
+        "source_id": "manual-edit",
+        "target_id": "family-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-acts-on-marriage",
+        "kind": "acts_on",
+        "source_id": "manual-edit",
+        "target_id": "marriage",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-acts-on-source",
+        "kind": "acts_on",
+        "source_id": "manual-edit",
+        "target_id": "source",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-acts-on-assertion",
+        "kind": "acts_on",
+        "source_id": "manual-edit",
+        "target_id": "assertion",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-acts-on-media",
+        "kind": "acts_on",
+        "source_id": "manual-edit",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "assertion-cites-source",
+        "kind": "relates_to",
+        "source_id": "assertion",
+        "target_id": "source",
+        "assessment": {
+          "standing": "established",
+          "rationale": "A static domain association; the precise evidence, subject or photograph role is stated in the connected concept definitions and properties. The schema reserves originated_in and relevant_to for opportunity-context associations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "assertion-describes-person",
+        "kind": "relates_to",
+        "source_id": "assertion",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "A static domain association; the precise evidence, subject or photograph role is stated in the connected concept definitions and properties. The schema reserves originated_in and relevant_to for opportunity-context associations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "source-supports-person-information",
+        "kind": "relates_to",
+        "source_id": "source",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "A static domain association; the precise evidence, subject or photograph role is stated in the connected concept definitions and properties. The schema reserves originated_in and relevant_to for opportunity-context associations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "person-participates-in-tree",
+        "kind": "participates_in",
+        "source_id": "person",
+        "target_id": "family-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "person-participates-in-marriage",
+        "kind": "participates_in",
+        "source_id": "person",
+        "target_id": "marriage",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "media-depicts-person",
+        "kind": "relates_to",
+        "source_id": "media",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "A static domain association; the precise evidence, subject or photograph role is stated in the connected concept definitions and properties. The schema reserves originated_in and relevant_to for opportunity-context associations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "media-documents-marriage",
+        "kind": "relates_to",
+        "source_id": "media",
+        "target_id": "marriage",
+        "assessment": {
+          "standing": "established",
+          "rationale": "A static domain association; the precise evidence, subject or photograph role is stated in the connected concept definitions and properties. The schema reserves originated_in and relevant_to for opportunity-context associations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "resolution-acts-on-assertion",
+        "kind": "acts_on",
+        "source_id": "resolve-conflict",
+        "target_id": "assertion",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "import-produces-tree",
+        "kind": "produces",
+        "source_id": "import-tree",
+        "target_id": "family-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "merge-acts-on-tree",
+        "kind": "acts_on",
+        "source_id": "merge-trees",
+        "target_id": "family-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "merge-acts-on-person",
+        "kind": "acts_on",
+        "source_id": "merge-trees",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "merge-uses-resolution",
+        "kind": "uses",
+        "source_id": "merge-trees",
+        "target_id": "resolve-conflict",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation stated in the supplied requirements or confirmed design answers."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-manual-edit",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "manual-edit",
+        "assessment": {
+          "standing": "established",
+          "rationale": "The requested application provides this researcher-initiated operation; import and merging are deferred."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-resolve-conflict",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "resolve-conflict",
+        "assessment": {
+          "standing": "established",
+          "rationale": "The requested application provides this researcher-initiated operation; import and merging are deferred."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "rodovnik-handles-import-tree",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "import-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "The requested application provides this researcher-initiated operation; import and merging are deferred."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "rodovnik-handles-merge-trees",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "merge-trees",
+        "assessment": {
+          "standing": "established",
+          "rationale": "The requested application provides this researcher-initiated operation; import and merging are deferred."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "resolution-acts-on-person",
+        "kind": "acts_on",
+        "source_id": "resolve-conflict",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "User requests checking existing person entries against sources and choosing or reconciling conflicting values."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-acts-on-parent-care-link",
+        "kind": "acts_on",
+        "source_id": "manual-edit",
+        "target_id": "parent-care-link",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows the explicitly requested family relationship editing and undo operations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "parent-care-link-connects-people",
+        "kind": "relates_to",
+        "source_id": "parent-care-link",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows the explicitly requested family relationship editing and undo operations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-undo",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "undo-change",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows the explicitly requested family relationship editing and undo operations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-undo",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "undo-change",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows the explicitly requested family relationship editing and undo operations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-acts-on-tree",
+        "kind": "acts_on",
+        "source_id": "undo-change",
+        "target_id": "family-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows the explicitly requested family relationship editing and undo operations."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-delete-person",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "delete-person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-delete-person",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "delete-person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-download-backup",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "download-backup",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-download-backup",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "download-backup",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-restore-backup",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "restore-backup",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-restore-backup",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "restore-backup",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "delete-person-acts-on-person",
+        "kind": "acts_on",
+        "source_id": "delete-person",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "delete-person-acts-on-links",
+        "kind": "acts_on",
+        "source_id": "delete-person",
+        "target_id": "parent-care-link",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "undo-uses-browser-session",
+        "kind": "uses",
+        "source_id": "undo-change",
+        "target_id": "browser-editing-session",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "materials-uses-source",
+        "kind": "uses",
+        "source_id": "materials-library",
+        "target_id": "source",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "materials-uses-media",
+        "kind": "uses",
+        "source_id": "materials-library",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "backup-uses-tree",
+        "kind": "uses",
+        "source_id": "download-backup",
+        "target_id": "family-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "backup-uses-source",
+        "kind": "uses",
+        "source_id": "download-backup",
+        "target_id": "source",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "backup-uses-media",
+        "kind": "uses",
+        "source_id": "download-backup",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-acts-on-tree",
+        "kind": "acts_on",
+        "source_id": "restore-backup",
+        "target_id": "family-tree",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-acts-on-source",
+        "kind": "acts_on",
+        "source_id": "restore-backup",
+        "target_id": "source",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-acts-on-media",
+        "kind": "acts_on",
+        "source_id": "restore-backup",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the browser undo, deletion, materials or backup workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-uses-materials-library",
+        "kind": "uses",
+        "source_id": "researcher",
+        "target_id": "materials-library",
+        "assessment": {
+          "standing": "established",
+          "rationale": "User explicitly requests a materials tab with filters for unlinked and incomplete material."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-edit-acts-on-event",
+        "kind": "acts_on",
+        "source_id": "manual-edit",
+        "target_id": "genealogical-event",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "event-associated-with-person",
+        "kind": "relates_to",
+        "source_id": "genealogical-event",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "event-associated-with-marriage",
+        "kind": "relates_to",
+        "source_id": "genealogical-event",
+        "target_id": "marriage",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "event-uses-source",
+        "kind": "uses",
+        "source_id": "genealogical-event",
+        "target_id": "source",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "event-uses-media",
+        "kind": "uses",
+        "source_id": "genealogical-event",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "tree-owns-person",
+        "kind": "owns",
+        "source_id": "family-tree",
+        "target_id": "person",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "tree-owns-parent-care-link",
+        "kind": "owns",
+        "source_id": "family-tree",
+        "target_id": "parent-care-link",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "tree-owns-genealogical-event",
+        "kind": "owns",
+        "source_id": "family-tree",
+        "target_id": "genealogical-event",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "tree-owns-source",
+        "kind": "owns",
+        "source_id": "family-tree",
+        "target_id": "source",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "tree-owns-media",
+        "kind": "owns",
+        "source_id": "family-tree",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "tree-owns-marriage",
+        "kind": "owns",
+        "source_id": "family-tree",
+        "target_id": "marriage",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation confirmed in the manual-event, inline-material, tree-scoped backup or edit-conflict workflow."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-add-material",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "add-material",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-add-material",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "add-material",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-trash-material",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "trash-material",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-trash-material",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "trash-material",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-empty-materials-trash",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "empty-materials-trash",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-empty-materials-trash",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "empty-materials-trash",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "tree-owns-trash",
+        "kind": "owns",
+        "source_id": "family-tree",
+        "target_id": "materials-trash",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "add-material-triggers-normalization",
+        "kind": "triggers",
+        "source_id": "add-material",
+        "target_id": "normalize-material",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "normalization-produces-media",
+        "kind": "produces",
+        "source_id": "normalize-material",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "trash-acts-on-media",
+        "kind": "acts_on",
+        "source_id": "trash-material",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "trash-acts-on-trash",
+        "kind": "acts_on",
+        "source_id": "trash-material",
+        "target_id": "materials-trash",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "empty-trash-acts-on-trash",
+        "kind": "acts_on",
+        "source_id": "empty-materials-trash",
+        "target_id": "materials-trash",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "materials-library-uses-trash",
+        "kind": "uses",
+        "source_id": "materials-library",
+        "target_id": "materials-trash",
+        "assessment": {
+          "standing": "established",
+          "rationale": "Participation follows confirmed tree-owned material, normalization and trash workflows."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "researcher-initiates-restore-material",
+        "kind": "initiates",
+        "source_id": "researcher",
+        "target_id": "restore-material",
+        "assessment": {
+          "standing": "established",
+          "rationale": "User explicitly confirmed recoverable trash and removal of dependent events and marriages without remaining partners."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "rodovnik-handles-restore-material",
+        "kind": "handles",
+        "source_id": "rodovnik",
+        "target_id": "restore-material",
+        "assessment": {
+          "standing": "established",
+          "rationale": "User explicitly confirmed recoverable trash and removal of dependent events and marriages without remaining partners."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-material-acts-on-media",
+        "kind": "acts_on",
+        "source_id": "restore-material",
+        "target_id": "media",
+        "assessment": {
+          "standing": "established",
+          "rationale": "User explicitly confirmed recoverable trash and removal of dependent events and marriages without remaining partners."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "restore-material-acts-on-trash",
+        "kind": "acts_on",
+        "source_id": "restore-material",
+        "target_id": "materials-trash",
+        "assessment": {
+          "standing": "established",
+          "rationale": "User explicitly confirmed recoverable trash and removal of dependent events and marriages without remaining partners."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "delete-person-acts-on-events",
+        "kind": "acts_on",
+        "source_id": "delete-person",
+        "target_id": "genealogical-event",
+        "assessment": {
+          "standing": "established",
+          "rationale": "User explicitly confirmed recoverable trash and removal of dependent events and marriages without remaining partners."
+        }
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "delete-person-acts-on-marriage",
+        "kind": "acts_on",
+        "source_id": "delete-person",
+        "target_id": "marriage",
+        "assessment": {
+          "standing": "established",
+          "rationale": "User explicitly confirmed recoverable trash and removal of dependent events and marriages without remaining partners."
+        }
+      }
+    ],
+    "questions": [
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "imported-starting-person",
+        "text": "For a future imported tree, can the researcher designate an imported ancestor as the research starting person, or must a new person be entered manually?",
+        "rationale": "Do not infer an exception to the explicitly requested manually entered starting person.",
+        "targets": [
+          "family-tree",
+          "import-tree"
+        ]
+      },
+      {
+        "business_intent": "intended",
+        "design_status": "draft",
+        "id": "future-merge-boundaries",
+        "text": "In the deferred merge workflow, is transfer a copy or move, what happens to the source tree, and how are selected relationships with unselected endpoints handled?",
+        "rationale": "Deferred details affect identity, data preservation and conflict handling; they are not initial-release implementation requirements.",
+        "targets": [
+          "merge-trees",
+          "family-tree"
+        ]
+      }
+    ],
+    "journeys": [
+      {
+        "business_intent": "intended",
+        "design_status": "accepted",
+        "id": "manual-tree-research",
+        "label": "Manually document a family tree",
+        "assessment": {
+          "standing": "provisional",
+          "rationale": "An illustrative actor path synthesized from confirmed manual editing and backup capabilities. Backup is optional; the path is not a mandatory procedure."
+        },
+        "trigger": "The researcher opens or creates a local tree.",
+        "outcome": "Current genealogical data and material are saved in the selected tree, with recent browser-only undo steps and an optional downloadable tree backup.",
+        "completeness": "incomplete",
+        "actor_id": "researcher",
+        "goal": "Maintain a source-associated family tree, including family links, events and photographs, without automated extraction.",
+        "steps": [
+          {
+            "id": "maintain-tree",
+            "element_id": "manual-edit"
+          },
+          {
+            "id": "save-backup",
+            "element_id": "download-backup"
+          }
+        ]
+      }
+    ]
+  }
+}

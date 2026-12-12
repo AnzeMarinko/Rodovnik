@@ -1,0 +1,14 @@
+{% for node in nodes %}
+<template data-hover-person="{{ node.person.id }}">
+<div class="person-hover-heading">{% if node.person.id in profiles %}<img class="person-avatar profile-avatar" src="{{ url_for('profile_image',tree_id=tree.id,person_id=node.person.id,size='thumb') }}" alt="">{% endif %}<strong>{{ node.person.display_name }}</strong></div>
+{% if node.person.occupation %}<p><b>Poklic:</b> {{ node.person.occupation }}</p>{% endif %}
+{% if node.person.residence %}<p><b>Kraj bivanja:</b> {{ node.person.residence }}</p>{% endif %}
+{% if node.person.description %}<p>{{ node.person.description }}</p>{% endif %}
+{% if node.person.name_variants %}<p><b>Različice imen:</b> {{ node.person.name_variants|join(', ') }}</p>{% endif %}
+{% for event in events if event.person_id==node.person.id and (event.date or event.place or event.description or event.extra_fields) %}
+<div class="person-hover-event"><b>{{ event.label }}</b>{% if event.date %}<p>{{ event.date.display }}</p>{% endif %}{% if event.place %}<p>{{ event.place }}</p>{% endif %}{% if event.description %}<p>{{ event.description }}</p>{% endif %}{% for field in event.extra_fields %}<p><b>{{ field.label }}:</b> {{ field.value }}</p>{% endfor %}</div>
+{% endfor %}
+{% for field in node.person.extra_fields %}<p><b>{{ field.label }}:</b> {{ field.value }}</p>{% endfor %}
+</template>
+{% endfor %}
+<div class="person-hover" role="tooltip" data-person-hover hidden></div>

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Kopije · {{ tree.name }}{% endblock %}
+{% block content %}
+<h1>Varnostne kopije: {{ tree.name }}</h1>
+<div class="collection-layout"><section class="panel"><h2>Prenesi kopijo drevesa</h2><p>Kopija vsebuje osebe, dogodke, vezi, vire in končne datoteke tega drevesa, s profilnimi izrezi, brez gradiva iz koša. Manjkajoče datoteke ne preprečijo kopije; o njih dobiš opozorilo in poročilo v ZIP-u.</p><a class="text-link" href="{{ url_for('tree_backup',tree_id=tree.id) }}">Prenesi varnostno kopijo ZIP</a></section>
+<section class="panel"><h2>Obnovi trenutno drevo</h2><p>Najprej primerjaš barvno označene razlike, nato potrdiš nadomestitev samo drevesa {{ tree.name }}. Ime drevesa ostane enako. Ob uveljavitvi se trenutno stanje samodejno izvozi kot STARA POVOŽENA RAZLIČICA z datumom. Če izvoz ne uspe, se drevo ne spremeni. Obnovitev nima razveljavitve.</p><form method="post" data-restore-archive enctype="multipart/form-data" action="{{ url_for('restore_preview',tree_id=tree.id) }}"><label>Kopija ZIP<input type="file" name="file" accept=".zip" required></label><button>Preveri kopijo in pokaži razlike</button><p role="status"></p></form></section></div>
+{% endblock %}

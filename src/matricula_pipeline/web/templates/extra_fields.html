@@ -1,0 +1,19 @@
+<div class="extra-editor" data-extra-editor>
+  <div data-extra-list>
+    {% for label, value in extra_rows(form) %}
+      <div class="extra-row" data-extra-row>
+        <label>Naziv<input name="extra_label" value="{{ label }}" placeholder="Na primer: Grunt"></label>
+        <label>Vrednost<textarea name="extra_value" rows="2" placeholder="Vnesi podatek">{{ value }}</textarea></label>
+        <button type="button" class="quiet-button" data-remove-extra>Odstrani podatek</button>
+      </div>
+    {% endfor %}
+  </div>
+  <button type="button" class="quiet-button" data-add-extra>+ Dodaj podatek</button>
+  <template data-extra-template>
+    <div class="extra-row" data-extra-row>
+      <label>Naziv<input name="extra_label" placeholder="Na primer: Grunt"></label>
+      <label>Vrednost<textarea name="extra_value" rows="2" placeholder="Vnesi podatek"></textarea></label>
+      <button type="button" class="quiet-button" data-remove-extra>Odstrani podatek</button>
+    </div>
+  </template>
+</div>

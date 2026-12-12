@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Uredi osebo · Rodovnik{% endblock %}
+{% block content %}
+  <a class="breadcrumb" href="{{ url_for('person_detail', tree_id=tree.id, person_id=person.id) }}">← {{ person.display_name }}</a>
+  <section class="editor-layout">
+    <div class="page-heading"><p class="eyebrow">{{ tree.name }}</p><h1>Uredi osebo</h1><p class="intro">Spremenjen podatek se shrani, ko zapustiš polje.</p></div>
+    <div class="panel">
+{% if comparison %}<h2>Trenutno shranjeni podatki</h2><dl>{% for field,label in [('given_name','Ime'),('surname','Priimek'),('occupation','Poklic'),('residence','Kraj bivanja'),('description','Opis'),('preferred_name','Prikazno ime')] %}<dt>{{ label }}</dt><dd>{{ comparison[field] or 'Ni vneseno' }}</dd>{% endfor %}</dl>{% endif %}
+      <form data-autosave="{{ url_for('person_fields',tree_id=tree.id,person_id=person.id) }}" method="post" action="{{ url_for('edit_person', tree_id=tree.id, person_id=person.id) }}">
+        <input type="hidden" name="_snapshot" value="{{ snapshot|tojson|forceescape }}">
+<script type="application/json" data-snapshot>{{ snapshot|tojson }}</script><p data-save-status role="status">Shranjeno</p>
+{% include 'person_fields.html' %}
+        <div class="form-actions">
+          <a class="text-link" href="{{ url_for('person_detail', tree_id=tree.id, person_id=person.id) }}">Nazaj na osebo</a>
+          <button type="submit">Shrani osebo <span aria-hidden="true">✓</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}

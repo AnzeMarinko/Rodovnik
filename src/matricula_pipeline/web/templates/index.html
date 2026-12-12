@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from 'tree_emblem.html' import emblem with context %}
+{% block title %}Moja drevesa · Rodovnik{% endblock %}
+{% block content %}
+  <section class="page-heading">
+    <p class="eyebrow">MOJA ZBIRKA</p>
+    <h1>Moja družinska drevesa</h1>
+    <p class="intro">Začni z osebo, ki jo poznaš. Njena zgodba je začetek tvojega drevesa.</p>
+  </section>
+  <div class="collection-layout">
+    <section aria-label="Shranjena drevesa">
+      {% if trees %}
+        <div class="tree-grid">
+          {% for tree in trees %}
+            <article class="tree-card-container"><a class="tree-card" href="{{ url_for('family_graph' if tree.person_count else 'tree_detail', tree_id=tree.id) }}">
+              <h2 class="tree-card-name">{{ emblem(tree.icon,tree.color) }}<span>{{ tree.name }}</span></h2>
+              <p>Vnesene osebe: {{ tree.person_count }}</p>
+              <span class="card-link">Odpri drevo <span aria-hidden="true">↗</span></span>
+            </a><a class="media-trash-button tree-delete-button" href="{{ url_for('delete_tree',tree_id=tree.id) }}" aria-label="Izbriši drevo {{ tree.name }}" title="Izbriši drevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></a><a class="tree-rename-button" href="{{ url_for('rename_tree',tree_id=tree.id) }}" aria-label="Preimenuj drevo {{ tree.name }}" title="Preimenuj drevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14z"/></svg></a></article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-illustration" aria-hidden="true"><span>✦</span><i></i><b></b><i></i></div>
+          <h2>Tvoje prvo drevo</h2>
+          <p>Ustvari drevo, nato dodaj znanega prednika.<br>Ni treba, da že poznaš vse podatke.</p>
+        </div>
+      {% endif %}
+    </section>
+    <aside class="panel">
+      <p class="eyebrow">NOV ZAČETEK</p>
+      <h2>Novo drevo</h2>
+      <p class="muted">Vsako drevo je samostojna družinska zbirka.</p>
+      <form method="post" action="{{ url_for('create_tree') }}">
+        <label for="tree-name">Ime drevesa</label>
+        <input id="tree-name" name="name" value="{{ name|default('') }}" placeholder="Na primer: Družina Kovač" required {% if error %}aria-invalid="true" aria-describedby="form-error"{% endif %}>
+        {% if error %}<p class="form-error" id="form-error" role="alert">{{ error }}</p>{% endif %}
+        {% include 'tree_style_fields.html' %}
+        <button type="submit">Ustvari drevo <span aria-hidden="true">→</span></button>
+      </form>
+    </aside>
+  </div>
+{% endblock %}

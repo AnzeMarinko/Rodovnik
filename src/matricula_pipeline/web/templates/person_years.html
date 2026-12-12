@@ -1,0 +1,9 @@
+{% macro person_years(person_id,events,known_only=false) -%}
+{% set life=namespace(birth='' if known_only else '?',death='' if known_only else '?') %}
+{% for event in events if event.person_id==person_id and event.date %}
+{% set prefix={'exact':'','about':'okoli ','before':'pred ','after':'po ','range':''}[event.date.qualifier] %}
+{% set year=prefix ~ event.date.start.year ~ (('–' ~ event.date.end.year) if event.date.end and event.date.end.year!=event.date.start.year else '') %}
+{% if event.event_type=='birth' and life.birth in ['?',''] %}{% set life.birth=year %}{% endif %}
+{% if event.event_type=='death' and life.death in ['?',''] %}{% set life.death=year %}{% endif %}
+{% endfor %}{% if not known_only or (life.birth and life.death) %}{{ life.birth }} – {{ life.death }}{% elif life.birth %}Rojstvo: {{ life.birth }}{% elif life.death %}Smrt: {{ life.death }}{% endif %}
+{%- endmacro %}

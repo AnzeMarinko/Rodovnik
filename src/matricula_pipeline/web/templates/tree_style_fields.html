@@ -1,0 +1,7 @@
+{% from 'tree_emblem.html' import emblem with context %}
+{% set selected_icon=request.form.get('icon', tree.icon if tree is defined else 'tree') %}
+{% set selected_color=request.form.get('color', tree.color if tree is defined else 'green') %}
+<div class="tree-style-picker">
+<fieldset><legend>Ikona drevesa</legend><div class="tree-icon-options">{% for key, choice in tree_icons.items() %}<label class="tree-icon-option" title="{{ choice[0] }}"><input type="radio" name="icon" value="{{ key }}" {% if selected_icon==key %}checked{% endif %} required><span>{{ emblem(key, selected_color if selected_color in tree_colors else 'green') }}<span class="visually-hidden">{{ choice[0] }}</span></span></label>{% endfor %}</div></fieldset>
+<fieldset><legend>Barva ikone</legend><div class="tree-color-options">{% for key, choice in tree_colors.items() %}<label class="tree-color-option" title="{{ choice[0] }}"><input type="radio" name="color" value="{{ key }}" {% if selected_color==key %}checked{% endif %} required><span class="tree-color-swatch tree-color-{{ key }}"><span class="visually-hidden">{{ choice[0] }}</span></span></label>{% endfor %}</div></fieldset>
+</div>

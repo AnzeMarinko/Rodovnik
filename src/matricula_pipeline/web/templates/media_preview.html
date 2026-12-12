@@ -1,0 +1,5 @@
+<article class="media-preview" data-media-id="{{ item.id }}"><a class="text-link" href="{{ url_for('media_file' if readonly else 'media_detail',tree_id=tree.id,media_id=item.id) }}">{{ item.title or 'Gradivo brez naslova' }} ↗</a>
+{% if item.kind=='image' %}<a href="{{ url_for('media_file' if readonly else 'media_detail',tree_id=tree.id,media_id=item.id) }}"><img src="{{ url_for('media_file',tree_id=tree.id,media_id=item.id) }}" alt="{{ item.description or item.title }}" loading="lazy"></a>
+{% elif item.kind=='video' %}<video controls preload="metadata" playsinline src="{{ url_for('media_file',tree_id=tree.id,media_id=item.id) }}"></video>
+{% elif item.kind=='audio' %}<audio controls preload="metadata" src="{{ url_for('media_file',tree_id=tree.id,media_id=item.id) }}"></audio>
+{% else %}<a class="text-link" href="{{ url_for('media_file',tree_id=tree.id,media_id=item.id) }}" target="_blank" rel="noopener">Odpri PDF</a>{% endif %}</article>

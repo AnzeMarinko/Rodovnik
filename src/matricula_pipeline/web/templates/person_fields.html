@@ -1,0 +1,27 @@
+{% from 'date_fields.html' import date_fields %}
+<label for="sex">Spol</label><select id="sex" name="sex" required><option value="">Izberi spol</option><option value="female" {% if form.get('sex')=='female' %}selected{% endif %}>Ženski</option><option value="male" {% if form.get('sex')=='male' %}selected{% endif %}>Moški</option></select>
+{% if error %}<p class="form-error" id="person-error" role="alert">{{ error }}</p>{% endif %}
+<label for="given-name">Ime</label>
+<input id="given-name" name="given_name" autocomplete="given-name" value="{{ form.get('given_name', '') }}" placeholder="Marija" {% if error %}aria-invalid="true" aria-describedby="person-error"{% endif %}>
+<label for="surname">Priimek</label>
+<input id="surname" name="surname" autocomplete="family-name" value="{{ form.get('surname', '') }}" placeholder="Kovač">
+<label for="description">Opis <span class="optional">neobvezno</span></label>
+<textarea id="description" name="description" rows="4" placeholder="Spomin, kraj ali kratka zgodba …">{{ form.get('description', '') }}</textarea>
+<label for="occupation">Poklic</label><input id="occupation" name="occupation" value="{{ form.get('occupation','') }}">
+<label for="residence">Kraj bivanja</label><input id="residence" name="residence" value="{{ form.get('residence','') }}">
+{% if is_new_person %}
+<details class="additional-fields" {% if form.get('birth_date_year') or form.get('death_date_year') or error %}open{% endif %}><summary>Rojstvo in smrt</summary>
+{% for kind,title in [('birth','Rojstvo'),('death','Smrt')] %}
+{{ date_fields(kind+'_date',title,form=form) }}
+<label>{{ 'Rojstni kraj' if kind=='birth' else 'Kraj smrti' }}<input name="{{ kind }}_place" value="{{ form.get(kind+'_place','') }}"></label>
+{% endfor %}</details>{% endif %}
+<details class="additional-fields" {% if form.get('preferred_name') or form.get('name_variants') or form.getlist('extra_label') or form.getlist('extra_value') %}open{% endif %}>
+  <summary>Imena in dodatni podatki</summary>
+  <label for="preferred-name">Prikazno ime</label>
+  <input id="preferred-name" name="preferred_name" value="{{ form.get('preferred_name', '') }}" aria-describedby="preferred-hint">
+  <p class="field-hint" id="preferred-hint">Prazno polje pomeni, da uporabimo ime in priimek.</p>
+  <label for="name-variants">Različice imen</label>
+  <textarea id="name-variants" name="name_variants" rows="3" placeholder="Vsaka različica v svoji vrstici">{{ form.get('name_variants', '') }}</textarea>
+  <h3>Dodatni podatki</h3>
+  {% include 'extra_fields.html' %}
+</details>

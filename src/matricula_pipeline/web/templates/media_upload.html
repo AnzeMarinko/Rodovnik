@@ -1,0 +1,7 @@
+<form class="media-upload" data-media-upload action="{{ url_for('media_upload',tree_id=tree.id) }}" method="post" enctype="multipart/form-data">
+{% if upload_person %}<input type="hidden" name="person_ids" value="{{ upload_person }}">{% endif %}{% if upload_marriage %}<input type="hidden" name="marriage_id" value="{{ upload_marriage }}">{% endif %}{% if upload_source %}<input type="hidden" name="source_id" value="{{ upload_source }}">{% endif %}
+<label>Datoteka<input name="file" type="file" accept=".jpg,.jpeg,.png,.pdf,.heic,.heif,.mp3,.mp4,.mov" required></label>
+{% if upload_person %}<label class="media-checkbox"><input type="checkbox" name="use_as_profile" value="{{ upload_person }}">Uporabi kot profilno fotografijo te osebe</label><small>Začetni izrez bo na sredini slike. Po nalaganju ga lahko prilagodiš.</small>{% endif %}
+<details><summary>Naslov in opis (neobvezno)</summary><label>Naslov<input name="title"></label><label>Opis<textarea name="description"></textarea></label><label>Datum ali obdobje<input name="date_text" placeholder="Na primer: okoli 1920"></label></details>
+<button type="submit">Dodaj gradivo</button><button type="button" class="quiet-button" data-cancel-upload hidden>Prekliči obdelavo</button><p role="status" data-upload-status></p>
+</form>

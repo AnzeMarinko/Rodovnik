@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Izbriši drevo · {{ tree.name }}{% endblock %}
+{% block content %}
+<a class="breadcrumb" href="{{ url_for('index') }}">← Moja drevesa</a>
+<section class="panel tree-delete-confirm">
+<h1>Izbriši drevo {{ tree.name }}</h1>
+<p>Trajno bodo izbrisane vse osebe, sorodstvene vezi, dogodki, viri in gradiva tega drevesa, vključno s fotografijami in gradivom v košu. Brisanja ni mogoče razveljaviti.</p>
+<form method="post" action="{{ url_for('delete_tree',tree_id=tree.id) }}">
+<fieldset><legend>Potrdi, kaj bo izbrisano</legend>
+{% for key,label in [('people','oseb'),('connections','povezav'),('media','gradiv')] %}
+<label class="media-checkbox"><input type="checkbox" name="confirm_{{ key }}" value="{{ counts[key] }}" required>Izbriši vseh {{ counts[key] }} {{ label }}</label>
+{% endfor %}
+</fieldset>
+<p class="muted">Povezave vključujejo starševske in skrbniške vezi ter zakone. Gradiva vključujejo tudi koš.</p>
+<label for="delete-confirmation">Za potrditev vpiši »izbriši«</label>
+<input id="delete-confirmation" name="confirmation" required autocomplete="off" spellcheck="false" pattern="izbriši" {% if error %}aria-invalid="true" aria-describedby="delete-error"{% endif %}>
+{% if error %}<p id="delete-error" class="form-error" role="alert">{{ error }}</p>{% endif %}
+<button type="submit" class="tree-delete-submit">Res izbriši drevo {{ tree.name }}</button>
+<a class="text-link" href="{{ url_for('index') }}">Prekliči</a>
+</form>
+</section>
+{% endblock %}

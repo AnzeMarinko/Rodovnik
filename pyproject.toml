@@ -1,0 +1,43 @@
+[project]
+name = "rodovnik"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.1.3",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
+    "pypdf>=7.3.1",
+    "waitress>=3.0.2",
+]
+
+[project.scripts]
+matricula = "matricula_pipeline.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/matricula_pipeline"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.basedpyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+include = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "types-waitress>=3.0.1.20261202",
+]

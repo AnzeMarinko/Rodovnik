@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Strani ni mogoče najti · Rodovnik{% endblock %}
+{% block content %}
+  <section class="empty-state not-found">
+    <p class="eyebrow">STRANI NI MOGOČE NAJTI</p>
+    <h1>Tega zapisa ni tukaj.</h1>
+    <p>Drevo ali oseba na tej povezavi ne obstaja.</p>
+    <a class="button-link" href="{{ url_for('index') }}">Nazaj na moja drevesa</a>
+  </section>
+{% endblock %}

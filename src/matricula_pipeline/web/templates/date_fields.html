@@ -1,0 +1,7 @@
+{% macro date_fields(field,label,value=none,original=false,form=none) %}
+<fieldset data-date-editor><legend>{{ label }}</legend>
+{% if original %}<input type="hidden" name="{{ field }}" data-original="{{ (value.to_data() if value else none)|tojson|forceescape }}">{% endif %}
+<label>Vrsta datuma<select name="{{ field }}_qualifier" data-date-qualifier>{% for key,text in [('exact','Točno'),('about','Okoli'),('before','Pred'),('after','Po'),('range','Razpon')] %}<option value="{{ key }}" {% if (form and form.get(field+'_qualifier','exact')==key) or (not form and value and value.qualifier==key) %}selected{% endif %}>{{ text }}</option>{% endfor %}</select></label>
+{% for part,prefix in [('start',''),('end','end_')] %}<div class="date-components" {% if part=='end' %}data-date-end {% if (form and form.get(field+'_qualifier','exact')!='range') or (not form and (not value or value.qualifier!='range')) %}hidden{% endif %}{% endif %}>{% for key,text in [('year','Leto'),('month','Mesec'),('day','Dan')] %}<label>{{ text }}<input name="{{ field }}_{{ prefix }}{{ key }}" inputmode="numeric" value="{{ form.get(field+'_'+prefix+key,'') if form else (value|attr(part)|attr(key)) if value and value|attr(part) and value|attr(part)|attr(key) is not none else '' }}"></label>{% endfor %}</div>{% endfor %}
+</fieldset>
+{% endmacro %}

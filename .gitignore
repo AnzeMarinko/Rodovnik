@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Runtime lock for the canonical domain model
+.forge/domain-knowledge.json.lock
+
+# Local genealogy data and credentials
+/data/
+.env.*
